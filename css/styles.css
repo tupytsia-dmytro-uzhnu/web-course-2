@@ -73,7 +73,6 @@ h2 { font-size: clamp(1.25rem, 1rem + 1.1vw, 1.5rem); }
 h3 { font-size: clamp(1.1rem, 1rem + 0.6vw, 1.25rem); }
 
 p { max-width: var(--max-text); }
-img { max-width: 100%; height: auto; }
 
 /* ---------- Шапка, основний блок, футер ---------- */
 header { background: var(--color-surface); }
@@ -362,7 +361,7 @@ button[type="reset"], input[type="reset"] {
   .cards { --min-col: 220px; }
 }
 @media (min-width: 1024px) {
-  .cards { --min-col: 200px; }
+  .cards { --min-col: 190px; }
 }
 
 /* position: relative — бейдж відраховується від кутів картки;
@@ -376,7 +375,20 @@ button[type="reset"], input[type="reset"] {
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   box-shadow: var(--shadow, 0 2px 8px rgb(0 0 0 / 10%));
+  transition: transform 250ms ease, box-shadow 250ms ease;
 }
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgb(0 0 0 / 18%);
+}
+
+/* Вкладений ефект за легендою варіанта: фото телефона плавно нахиляється;
+   scale ховає кути, що відкрилися б під час повороту (виступ обрізає overflow: hidden картки) */
+.card__img { transition: transform 250ms ease; }
+.card:hover .card__img,
+.card:focus-within .card__img { transform: rotate(-4deg) scale(1.1); }
 
 /* Вертикальні пропорції 3:4; object-fit: cover заповнює область без спотворень */
 .card img {
@@ -413,16 +425,6 @@ button[type="reset"], input[type="reset"] {
   color: var(--color-on-brand);
   font-size: 0.8125rem;
   font-weight: 700;
-}
-
-/* ---------- ЛР5: липка шапка ---------- */
-/* sticky + top: 0 — шапка разом із меню лишається вгорі під час прокручування;
-   z-index: 100 тримає її над картками та бейджами. */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: var(--shadow, 0 2px 8px rgb(0 0 0 / 10%));
 }
 
 /* ---------- ЛР5: схлопування відступів ---------- */
@@ -470,8 +472,9 @@ button[type="reset"], input[type="reset"] {
   border-color: var(--color-muted);
 }
 
-/* ---------- LR6: шапка й меню на Flexbox ---------- */
-/* Назва сайту ліворуч, меню праворуч: їх розсуває justify-content: space-between */
+/* ---------- Шапка й меню: mobile-first ---------- */
+/* База — телефон: назва сайту, а під нею меню, складене в кнопку «☰ Меню».
+   На телефоні шапка не липка: розгорнуте меню закривало б пів екрана. */
 .site-header {
   display: flex;
   flex-wrap: wrap;
@@ -480,21 +483,48 @@ button[type="reset"], input[type="reset"] {
   gap: var(--gap);
 }
 .site-header nav {
-  margin-right: var(--space);
+  flex: 1 1 100%;
+  margin: 0 var(--space) var(--space);
   background: var(--color-brand);
   border-radius: var(--radius);
 }
-.site-header nav ul {
+/* Загальне правило details (світлий фон і рамка) у меню не потрібне: біле посилання на світлому фоні не видно */
+.site-header nav details {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+.nav__toggle {
   display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 var(--space);
+  border-radius: var(--radius);
+  background: var(--color-accent);
+  color: var(--color-on-brand);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.nav__toggle::-webkit-details-marker { display: none; }
+.nav__toggle:hover { background: var(--color-on-brand); color: var(--color-brand); }
+.nav__toggle:focus-visible { outline: 3px solid var(--color-on-brand); outline-offset: 2px; }
+.site-header .nav__list {
+  display: flex;
+  flex-direction: column;
   gap: var(--space-sm);
   margin: 0;
   padding: var(--space-sm);
   list-style: none;
 }
-/* letter-spacing задано тільки тут — де текст у верхньому регістрі */
+/* Пункти на всю ширину, заввишки не менше 44px (2.75rem): мінімум для пальця */
 .site-header nav a {
-  display: block;
-  padding: var(--space-sm) var(--space);
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 var(--space);
   border-radius: var(--radius);
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -506,6 +536,19 @@ button[type="reset"], input[type="reset"] {
 .site-header nav a:focus-visible { outline-color: var(--color-on-brand); }
 /* Поточна сторінка: стоїть після :hover, щоб виграти за порядком */
 .site-header nav a.current { background: var(--color-bg); color: var(--color-brand); }
+
+/* Планшет і далі: кнопка зникає, пункти — горизонтальний ряд із переносом, шапка липка */
+@media (min-width: 768px) {
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow, 0 2px 8px rgb(0 0 0 / 10%));
+  }
+  .site-header nav { flex: 0 1 auto; margin: 0 var(--space) 0 0; }
+  .nav__toggle { display: none; }
+  .site-header nav details > .nav__list { flex-direction: row; flex-wrap: wrap; }
+}
 
 /* ---------- Макет сторінки: mobile-first ---------- */
 /* База — телефон: одна колонка, порядок зон nav → main → side → foot.
@@ -576,6 +619,7 @@ button[type="reset"], input[type="reset"] {
 /* Десктоп: рівно та схема, що була в ЛР6 */
 @media (min-width: 1024px) {
   .layout {
+    --sidebar: 160px; /* вужчі бічні колонки: на 1024px у каталозі лишається місце для трьох карток */
     grid-template-columns: var(--sidebar) 1fr var(--sidebar);
     grid-template-areas:
       "nav  main side"
@@ -664,6 +708,25 @@ dialog[open]::backdrop { animation: fade 200ms ease-out both; }
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
+
+/* ---------- Пігулки функцій і кнопки дій ---------- */
+/* На телефоні вузький блок змушує пігулки перейти на другий ряд; від планшета обмеження знімається */
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  max-width: 12rem;
+}
+.pills .pill + .pill { margin-left: 0; }
+@media (min-width: 768px) {
+  .pills { max-width: none; }
+}
+
+/* Рядок дій у картці може переноситись: довга кнопка «Швидкий перегляд» не обрізається */
+.card__actions { flex-wrap: wrap; }
+.card__actions .card__action,
+.card__actions button { flex: 1 1 7rem; white-space: normal; }
 
 /* ---------- LR7: повага до prefers-reduced-motion ---------- */
 @media (prefers-reduced-motion: reduce) {
