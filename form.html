@@ -10,16 +10,23 @@
 
 <body>
     <header class="site-header" id="promo">
-        <h2>Мобі-Гід</h2>
-        <nav>
-            <a href="index.html">Головна</a> |
-            <a href="catalog.html">Смартфони</a> |
-            <a class="current" href="form.html">Замовлення</a>
+        <h1>Мобі-Гід</h1>
+        <nav aria-label="Головне меню">
+            <details class="nav__details" open>
+                <summary class="nav__toggle">☰ Меню</summary>
+                <ul class="nav__list">
+                    <li><a href="index.html">Головна</a></li>
+                    <li><a href="catalog.html">Смартфони</a></li>
+                    <li><a href="#">Порівняння</a></li>
+                    <li><a class="current" href="form.html">Замовлення</a></li>
+                    <li><a href="#">Контакти</a></li>
+                </ul>
+            </details>
         </nav>
     </header>
 
     <main>
-        <h1>Замовлення смартфона</h1>
+        <h2>Замовлення смартфона</h2>
         <p>Оберіть модель, вкажіть складський код, обсяг пам'яті та потрібні функції.
             Після відправлення менеджер зв'яжеться з вами для підтвердження замовлення.</p>
 

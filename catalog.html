@@ -49,7 +49,7 @@
   <div class="cards">
     <article class="card">
       <span class="badge">Новинка</span>
-      <img src="images/galaxy-s24.jpg" alt="Samsung Galaxy S24">
+      <img class="card__img" src="images/galaxy-s24.jpg" alt="Samsung Galaxy S24">
       <div class="card-body">
         <h3 title="Galaxy S24 256 ГБ Onyx Black Limited Edition">Galaxy S24 256 ГБ Onyx Black Limited Edition</h3>
         <p class="card-brand">Samsung</p>
@@ -64,7 +64,7 @@
     </article>
     <article class="card">
       <span class="badge">Новинка</span>
-      <img src="images/galaxy-a55.jpg" alt="Samsung Galaxy A55">
+      <img class="card__img" src="images/galaxy-a55.jpg" alt="Samsung Galaxy A55">
       <div class="card-body">
         <h3 title="Galaxy A55">Galaxy A55</h3>
         <p class="card-brand">Samsung</p>
@@ -78,7 +78,7 @@
     </article>
     <article class="card">
       <span class="badge">Новинка</span>
-      <img src="images/iPhone-15.jpg" alt="Apple iPhone 15">
+      <img class="card__img" src="images/iPhone-15.jpg" alt="Apple iPhone 15">
       <div class="card-body">
         <h3 title="iPhone 15">iPhone 15</h3>
         <p class="card-brand">Apple</p>
@@ -92,7 +92,7 @@
     </article>
     <article class="card">
       <span class="badge">Новинка</span>
-      <img src="images/xiaomi-redmi-note-12.jpg" alt="Xiaomi Redmi Note 12">
+      <img class="card__img" src="images/xiaomi-redmi-note-12.jpg" alt="Xiaomi Redmi Note 12">
       <div class="card-body">
         <h3 title="Redmi Note 12">Redmi Note 12</h3>
         <p class="card-brand">Xiaomi</p>
@@ -106,7 +106,7 @@
     </article>
     <article class="card">
       <span class="badge">Новинка</span>
-      <img src="images/samsung-galaxy-s23.jpg" alt="Samsung Galaxy S23">
+      <img class="card__img" src="images/samsung-galaxy-s23.jpg" alt="Samsung Galaxy S23">
       <div class="card-body">
         <h3 title="Galaxy S23">Galaxy S23</h3>
         <p class="card-brand">Samsung</p>
@@ -119,7 +119,7 @@
       </div>
     </article>
     <article class="card">
-      <img src="images/images.jpeg" alt="Apple iPhone 14">
+      <img class="card__img" src="images/images.jpeg" alt="Apple iPhone 14">
       <div class="card-body">
         <h3 title="iPhone 14">iPhone 14</h3>
         <p class="card-brand">Apple</p>
@@ -132,7 +132,7 @@
       </div>
     </article>
     <article class="card">
-      <img src="images/images.jpeg" alt="Google Pixel 7">
+      <img class="card__img" src="images/images.jpeg" alt="Google Pixel 7">
       <div class="card-body">
         <h3 title="Pixel 7">Pixel 7</h3>
         <p class="card-brand">Google</p>
@@ -146,7 +146,7 @@
     </article>
     <article class="card">
       <span class="badge">Новинка</span>
-      <img src="images/galaxy-a55.jpg" alt="Samsung Galaxy A54">
+      <img class="card__img" src="images/galaxy-a55.jpg" alt="Samsung Galaxy A54">
       <div class="card-body">
         <h3 title="Galaxy A54">Galaxy A54</h3>
         <p class="card-brand">Samsung</p>
@@ -160,7 +160,7 @@
     </article>
     <article class="card">
       <span class="badge">Новинка</span>
-      <img src="images/xiaomi-redmi-note-12.jpg" alt="Xiaomi 13">
+      <img class="card__img" src="images/xiaomi-redmi-note-12.jpg" alt="Xiaomi 13">
       <div class="card-body">
         <h3 title="Xiaomi 13">Xiaomi 13</h3>
         <p class="card-brand">Xiaomi</p>
@@ -336,13 +336,11 @@
       </table>
 </div>
     </section>
-perl -0pi -e 'BEGIN{local $/; open F,"/tmp/cards.html"; $b=<F>; close F} s#(<!-- Details / Summary -->)#$b$1#' catalog.html
-grep -c "class=\"banner\"" catalog.html
 
     <!-- Details / Summary -->
     <section>
       <h2>Характеристики камер</h2>
-<p>Функції: <span class="pill">5G</span> <span class="pill">NFC</span> <span class="pill">IP68</span></p>
+<p class="pills">Функції: <span class="pill">5G</span> <span class="pill">NFC</span> <span class="pill">IP68</span></p>
       <details open>
         <summary>Galaxy S23 — камера</summary>
         <p>Основна камера 50 Мп, ширококутна 12 Мп, телефото 10 Мп, запис відео у роздільній здатності до 8K.</p>
